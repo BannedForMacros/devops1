@@ -1,0 +1,48 @@
+# Configuracion del orquestador de backups
+# 1. Copia este archivo a config.yaml
+# 2. Edita los valores para tu setup
+# config.yaml esta en .gitignore (no se sube a git)
+
+global:
+  # Carpeta en tu PC donde se guardan los backups
+  local_root: F:/BACKUPS GESTVENIN/data
+
+  # Dias que se conservan los backups localmente
+  retention_days: 7
+
+  # Llave privada SSH para conectarse a los VPS
+  ssh_key: C:/Users/Usuario/.ssh/id_ed25519
+
+  # Timeout (segundos) por operacion SSH. 3600 = 1 hora.
+  # Subelo si tienes BDs muy grandes que tardan en hacer dump.
+  ssh_timeout: 3600
+
+telegram:
+  # Si lo pones a false, no envia mensajes (los logs igual se generan)
+  enabled: true
+  # El token y chat_id se leen de .env (no van aqui)
+
+vps:
+  - name: vps-principal
+    host: TU_IP_O_DOMINIO
+    user: root
+    # port: 22  (opcional, default 22)
+    projects:
+      - name: gestvenin
+        db: gestvenin_erp
+        # db_user: postgres  (opcional, default postgres)
+        uploads_path: /var/www/html/gestvenin/storage/app
+
+      # Anade mas proyectos del mismo VPS aqui:
+      # - name: cliente-x
+      #   db: cliente_x_db
+      #   uploads_path: /var/www/html/cliente-x/storage/app
+
+  # Anade mas VPS aqui:
+  # - name: vps-secundario
+  #   host: 5.6.7.8
+  #   user: root
+  #   projects:
+  #     - name: api-interna
+  #       db: api_db
+  #       uploads_path: /opt/api/uploads
